@@ -11,8 +11,8 @@
 - Create, update, delete pet profiles for users (connect to DB and create new records as well as update and delete in Pet table)
 - Create, update grooming bookings (connect to DB and create new records as well as update and delete in Booking table, reference petId)
 - Get booking history for users (filter by status: upcoming, completed, cancelled)
-- After receiving message from ComplaintService to update rating of specific booking and send POST request to Groomer service with that rating alongside total count of bookings of specific Groomer
-- After booking completion, allow users to submit reviews (rating + comment) and send to GroomerService
+- After receiving message from ComplaintService, track complaints for specific groomer and calculate complaint_rate = complaints / total_bookings, then send POST request to GroomerService with complaint_rate alongside total count of bookings
+- After booking completion, allow users to submit reviews (rating + comment) and send to GroomerService with average review score (rating) and complaint_rate
 - Call GroomerService API to check groomer availability before creating booking
 - Search and filter groomers by specialization, location, minimum rating
 - Create healthcheck endpoint
@@ -24,9 +24,9 @@
 ## GroomerService FR
 - Create, update, delete and get groomers' profiles (connect to DB and create new records as well as update, delete and get in Groomer table, including location, specialization, and status)
 - Manage groomer status (active, inactive, deleted) - only active groomers appear in search results
-- After receiving API POST request from BookingService with booking feedback to calculate new groomer rating based on overall performance
-- Store and retrieve reviews for groomers (connect to DB and create new records in Review table)
-- Calculate average rating based on all reviews
+- After receiving API POST request from BookingService with booking feedback (average review score/rating and complaint_rate), store and retrieve reviews for groomers (connect to DB and create new records in Review table)
+- Calculate average rating based on all reviews (keep rating as "average review score" from normal feedback)
+- Derive composite score internally (e.g., effective_rating = avg_rating × (1 - complaint_rate) or another simple formula) for internal use and search/filter operations
 - Provide availability API endpoint to return groomer schedule (only for active groomers)
 - Support search and filter operations (by location, specialization, minimum rating, status)
 - Create healthcheck endpoint

@@ -19,7 +19,7 @@ The application consists of three independent microservices:
   - User account management (CRUD)
   - Pet profile management with detailed information
   - Booking creation with groomer availability validation
-  - Booking history and filtering (upcoming, completed, cancelled)
+  - Booking history and filtering (scheduled, completed, cancelled)
   - Review submission gateway
   - Groomer search and discovery
 
@@ -64,7 +64,7 @@ The application consists of three independent microservices:
 - **Booking Table**: bookingDateTime, status, groomerId, userId, petId, rating
 
 #### GroomerService Database
-- **Groomer Table**: firstName, lastName, location, rating, reviewCount, specialization, status
+- **Groomer Table**: firstName, lastName, location, rating, reviewCount, complaintCount, totalBookingsCount, specialization, status
 - **Review Table**: groomerId, bookingId, userId, rating, comment, createdAt
 
 ### Documentation Artifacts
@@ -83,11 +83,19 @@ Comprehensive system diagrams using Mermaid:
 4. **Review Submission Flow Sequence Diagram** - Synchronous API calls
 5. **API Endpoints Summary** - Complete REST API documentation
 
+#### 🗄️ **SQLAlchemy Models** (NEW)
+Database models extracted from the ERD diagrams:
+- `booking_service_models.py` - User, Pet, Booking models
+- `groomer_service_models.py` - Groomer, Review models
+- `database_init.py` - Database initialization and setup utilities
+- `example_usage.py` - Comprehensive usage examples
+- `MODELS_README.md` - Detailed model documentation and API reference
+
 ### Key Features
 
 #### Priority 1 Features (Implemented)
 ✅ **Pet Profiles** - Manage detailed pet information with special instructions  
-✅ **Booking History** - View and filter past/upcoming appointments  
+✅ **Booking History** - View and filter past and scheduled appointments  
 ✅ **Reviews & Ratings** - User feedback system with comment support  
 ✅ **Groomer Search** - Filter by location, specialization, and minimum rating  
 
@@ -125,6 +133,9 @@ Comprehensive system diagrams using Mermaid:
    
    # View diagrams (in Markdown preview)
    # Open docs/pet_grooming_diagrams.md in VS Code or GitHub
+   
+   # Read model documentation
+   cat MODELS_README.md
    ```
 
 2. **Understand the Architecture**:
@@ -132,9 +143,21 @@ Comprehensive system diagrams using Mermaid:
    - Review the Database ERD to understand data relationships
    - Study the sequence diagrams for interaction flows
 
-3. **Implementation** (Future):
+3. **Setup Database Models** (NEW):
+   ```bash
+   # Install dependencies
+   pip install -r requirements.txt
+   
+   # Initialize databases and seed sample data
+   python database_init.py --action seed
+   
+   # Run example usage
+   python example_usage.py
+   ```
+
+4. **Implementation** (Future):
    - Create Azure resources (App Services, SQL Databases, Service Bus)
-   - Implement each service independently
+   - Implement each service independently using the provided models
    - Configure Service Bus for async messaging
    - Deploy and test integration
 
@@ -159,8 +182,14 @@ Comprehensive system diagrams using Mermaid:
 ```
 azure-cloud-practice/
 ├── docs/
-│   ├── pet_grooming_booking.md      # FR/NFR specifications
-│   └── pet_grooming_diagrams.md     # Mermaid diagrams
+│   ├── pet_grooming_booking.md         # FR/NFR specifications
+│   └── pet_grooming_diagrams.md        # Mermaid diagrams
+├── booking_service_models.py           # SQLAlchemy models for BookingService
+├── groomer_service_models.py           # SQLAlchemy models for GroomerService
+├── database_init.py                    # Database initialization utilities
+├── example_usage.py                    # Model usage examples
+├── requirements.txt                    # Python dependencies
+├── MODELS_README.md                    # Model documentation
 ├── LICENSE
 └── README.md
 ```

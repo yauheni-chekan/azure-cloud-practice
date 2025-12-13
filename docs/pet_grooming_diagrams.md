@@ -94,6 +94,8 @@ erDiagram
         string location
         decimal rating
         int reviewCount
+        int complaintCount
+        int totalBookingsCount
         string specialization
         GroomerStatus status
     }
@@ -156,9 +158,10 @@ sequenceDiagram
     CS->>CS: Add timestamp
     CS->>SBQ: Send message
     SBQ->>BS: Deliver message
-    BS->>BS: Update booking rating
-    BS->>GS: POST /groomers/{id}/rating (rating, bookingCount)
-    GS->>GS: Recalculate groomer rating
+    BS->>BS: Track complaint for groomer
+    BS->>BS: Calculate complaint_rate = complaints / total_bookings
+    BS->>GS: POST /groomers/{id}/rating (complaint_rate, total_bookings)
+    GS->>GS: Derive composite score (e.g., effective_rating = avg_rating x (1 - complaint_rate))
     GS-->>BS: 200 OK
 ```
 

@@ -10,7 +10,7 @@
 - Create, update and delete users' accounts (connect to DB and create new records as well as update and delete in User table)
 - Create, update, delete pet profiles for users (connect to DB and create new records as well as update and delete in Pet table)
 - Create, update grooming bookings (connect to DB and create new records as well as update and delete in Booking table, reference petId)
-- Get booking history for users (filter by status: upcoming, completed, cancelled)
+- Get booking history for users (filter by status: scheduled, completed, cancelled)
 - After receiving message from ComplaintService, track complaints for specific groomer and calculate complaint_rate = complaints / total_bookings, then send POST request to GroomerService with complaint_rate alongside total count of bookings
 - After booking completion, allow users to submit reviews (rating + comment) and send to GroomerService with average review score (rating) and complaint_rate
 - Call GroomerService API to check groomer availability before creating booking
